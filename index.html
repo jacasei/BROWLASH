@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Olhar – agenda de sobrancelhas e cílios</title>
+<meta name="claude:search" content="Agenda para profissionais de sobrancelhas e cílios (lash designer, brow designer). Tem agenda diária e semanal com conflito de horários, cadastro de clientes com histórico e mapa de cílios da última sessão, e financeiro com gastos por categoria e gráficos. Visual em tons de ameixa, pensado para celular.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f2f6;--sf:#fff;--ink:#231a27;--mu:#6d6272;--ac:#7a3e65;--as:#ecdbe6;--ln:#e2d9e5;--ok:#2f7d5b;--bad:#b3403a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16111a;--sf:#211a27;--ink:#f0e8f3;--mu:#a89cae;--ac:#d79ac0;--as:#3a2a38;--ln:#34293a;--ok:#5fc095;--bad:#ee7f78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16111a;--sf:#211a27;--ink:#f0e8f3;--mu:#a89cae;--ac:#d79ac0;--as:#3a2a38;--ln:#34293a;--ok:#5fc095;--bad:#ee7f78;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:76px}
+h1,h2,h3,.n{font-family:"Iowan Old Style",Georgia,serif;font-weight:600;margin:0}
+h1{font-size:26px;letter-spacing:-.01em;padding:14px 16px 0;max-width:720px;margin:auto}
+h2{font-size:20px}h3{font-size:16px}
+main{max-width:720px;margin:auto;padding:6px 16px 20px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;padding:14px 0;background:none;border:0;color:var(--mu);font-weight:600;cursor:pointer}
+nav [aria-selected=true]{color:var(--ac);box-shadow:inset 0 3px var(--ac)}
+button,input,select,textarea{font:inherit;color:inherit}
+.bt{background:var(--ac);color:var(--sf);border:0;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
+.bt.g{background:var(--as);color:var(--ink)}.bt.d{background:none;color:var(--bad);border:1px solid currentColor}.bt.s{padding:6px 10px;font-size:13px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:9px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 3px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px;margin:8px 0}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
+.wk button{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:6px 0;cursor:pointer;line-height:1.2}
+.wk [aria-current=true]{background:var(--ac);color:var(--sf);border-color:var(--ac)}
+.k{font-size:12px;color:var(--mu)}.n{font-size:22px}
+.chip{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--as);white-space:nowrap}
+.ap{display:flex;gap:10px;align-items:stretch}.ap>.m{flex:1;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.ap .t{font-weight:700;font-variant-numeric:tabular-nums}
+.st-cancelado,.st-faltou{opacity:.6}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.bar{height:8px;border-radius:4px;background:var(--ac);margin-top:3px}
+.b1{fill:var(--ac)}.b2{fill:var(--mu)}svg text{fill:var(--mu);font-size:9px}
+.eyes{display:flex;gap:8px;justify-content:center}.eyes figure{margin:0;text-align:center;flex:1;max-width:180px}
+.eyes svg text{font-size:10px}.eyes figcaption{font-size:12px;color:var(--mu)}
+dialog{border:0;border-radius:14px;padding:16px;width:min(560px,94vw);max-height:90vh;background:var(--sf);color:var(--ink)}
+dialog::backdrop{background:#000a}
+details{margin-top:12px;border:1px solid var(--ln);border-radius:10px;padding:8px 10px}summary{cursor:pointer;font-weight:600}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;display:none;z-index:9}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:8px}
+a{color:var(--ac)}
+</style></head><body>
+<h1>Olhar <span id="sy" class="k" role="status" style="font:400 12px system-ui">Somente neste aparelho</span></h1><main id="v"></main>
+<nav role="tablist" aria-label="Seções"><button role="tab" data-a="tab" data-id="ag">Agenda</button><button role="tab" data-a="tab" data-id="cl">Clientes</button><button role="tab" data-a="tab" data-id="fi">Financeiro</button></nav>
+<dialog id="dlg" aria-label="Formulário"></dialog><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),LS='olhar-v1',z=n=>String(n).padStart(2,'0');
+function ymd(d){return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
+const pd=s=>new Date(s+'T12:00:00'),addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)},fd=(s,o)=>pd(s).toLocaleDateString('pt-BR',o),
+mi=t=>{const[h,m]=t.split(':');return +h*60+ +m},hm=m=>z(Math.floor(m/60))+':'+z(m%60),
+esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+brl=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),sum=(l,k)=>l.reduce((a,x)=>a+(+x[k]||0),0),
+uid=()=>Math.random().toString(36).slice(2,9);
+const SV=[['Design de sobrancelha',60,70],['Design com henna',60,90],['Brow lamination',75,160],['Lash clássico',120,180],['Lash volume russo',150,240],['Lash híbrido',135,210],['Manutenção de cílios',90,120],['Lash lifting',60,150],['Remoção de cílios',30,50]],
+CT=['Materiais (cílios, cola, pinças)','Aluguel e espaço','Marketing','Equipamentos','Taxas de cartão','Impostos','Contas e software','Outros'],ST=['agendado','concluído','faltou','cancelado'],PG=['Pix','Cartão','Dinheiro'],
+LASH=/lash|cílios|manut|remo/i;
+let db={c:[],a:[],e:[]},S={t:'ag',d:ymd(new Date()),m:ymd(new Date()).slice(0,7),cid:null,q:''};
+try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.a)db=r}catch(e){}
+const save=()=>{db.u=Date.now();try{localStorage.setItem(LS,JSON.stringify(db))}catch(e){toast('Não foi possível salvar neste navegador')}push()};
+let CL=null,pt=0,pend=0;const sy=t=>{const e=$('#sy');if(e)e.textContent=t};
+function push(){if(!CL)return;if(!db.u)db.u=Date.now();pend=1;clearTimeout(pt);sy('Salvando…');pt=setTimeout(async()=>{try{await CL.set({u:db.u,j:JSON.stringify({c:db.c,a:db.a,e:db.e})});pend=0;sy('Sincronizado')}catch(e){pend=0;sy('Falha ao sincronizar')}},1200)}
+async function pull(){if(!CL||pend)return;try{const s=await CL.get();if(s.metadata&&s.metadata.fromCache)return;const r=s.exists?s.data():null;
+if(r&&r.u>(db.u||0)){const x=JSON.parse(r.j);db={c:x.c,a:x.a,e:x.e,u:r.u};try{localStorage.setItem(LS,JSON.stringify(db))}catch(e){}R();sy('Sincronizado')}
+else if((db.c.length||db.a.length||db.e.length)&&(db.u||0)>(r?r.u:0))push();else sy('Sincronizado')}catch(e){sy('Sincronização indisponível')}}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.i);toast.i=setTimeout(()=>e.style.display='none',2500)}
+const cl=id=>db.c.find(c=>c.id===id),nm=id=>cl(id)?.n||'Cliente removido',wa=(p,t)=>p?`<a href="https://wa.me/55${esc(p.replace(/\D/g,''))}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp</a>`:'';
+function R(){$('#v').innerHTML={ag:vAg,cl:vCl,fi:vFi}[S.t]();document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===S.t))}
+function vAg(){const L=db.a.filter(a=>a.d===S.d).sort((a,b)=>a.h.localeCompare(b.h)),s0=addD(S.d,-pd(S.d).getDay()),tdy=ymd(new Date()),
+prev=sum(L.filter(a=>a.s==='agendado'||a.s==='concluído'),'p');
+let h=`<div class="row"><button class="bt g s" data-a="step" data-id="-1" aria-label="Dia anterior">‹</button><h2>${esc(fd(S.d,{weekday:'long',day:'numeric',month:'long'}))}</h2><button class="bt g s" data-a="step" data-id="1" aria-label="Próximo dia">›</button></div>
+<div class="wk">${[...Array(7)].map((_,i)=>{const d=addD(s0,i),n=db.a.filter(a=>a.d===d&&a.s!=='cancelado').length;return`<button data-a="day" data-id="${d}" ${d===S.d?'aria-current="true"':''} aria-label="${esc(fd(d,{weekday:'long',day:'numeric'}))}, ${n} atendimentos"><span class="k" style="color:inherit">${fd(d,{weekday:'narrow'})}</span><br><b>${+d.slice(8)}</b><br><span class="k" style="color:inherit">${n?'●'.repeat(Math.min(n,3)):'·'}</span></button>`}).join('')}</div>
+<div class="row"><span class="k">${L.length} atendimento(s) · previsto ${brl(prev)}</span>${S.d!==tdy?'<button class="bt g s" data-a="today">Hoje</button>':''}<button class="bt" data-a="new">Novo atendimento</button></div>`;
+if(!L.length)h+=`<p class="card">Nenhum atendimento neste dia. Toque em “Novo atendimento” para marcar um horário.</p>`;
+h+=L.map(a=>{const c=cl(a.c),e=hm(mi(a.h)+(+a.du||0));return`<article class="card ap st-${a.s}"><button class="m" data-a="edit" data-id="${a.id}"><span class="t">${a.h}–${e}</span> <span class="chip">${esc(a.s)}</span><br><b>${esc(nm(a.c))}</b><br><span class="k">${esc(a.v)} · ${brl(a.p)}</span></button><div style="text-align:right">${a.s==='agendado'?`<button class="bt g s" data-a="done" data-id="${a.id}">Concluir</button><br>`:''}<span class="k">${c?wa(c.ph,`Olá, ${c.n}! Lembrando do seu horário de ${a.v} em ${fd(a.d,{day:'numeric',month:'long'})} às ${a.h}.`):''}</span></div></article>`}).join('');
+if(!db.a.length&&!db.c.length)h+=`<p><button class="bt g" data-a="demo">Ver com dados de exemplo</button></p>`;
+return h}
+function cLst(){const q=S.q.toLowerCase(),L=db.c.filter(c=>c.n.toLowerCase().includes(q)).sort((a,b)=>a.n.localeCompare(b.n));
+return L.length?L.map(c=>{const A=db.a.filter(a=>a.c===c.id&&a.s==='concluído').sort((a,b)=>b.d.localeCompare(a.d));return`<button class="card" style="width:100%;text-align:left;cursor:pointer" data-a="cl" data-id="${c.id}"><b>${esc(c.n)}</b><br><span class="k">${A.length} visita(s)${A[0]?' · última em '+fd(A[0].d,{day:'numeric',month:'short'}):''}</span></button>`}).join(''):'<p class="card">Nenhum cliente encontrado. Use “Novo cliente” para cadastrar.</p>'}
+function eye(t,v,fl){const X=fl?[110,70,30]:[30,70,110],Y=[70.6,63,70.6];let s=`<svg viewBox="0 0 140 106" role="img" aria-label="${t}: interno ${v[0]||'-'}, médio ${v[1]||'-'}, externo ${v[2]||'-'} mm"><path d="M10 80Q70 46 130 80" fill="none" stroke="currentColor" stroke-width="2"/>`;
+v.forEach((m,i)=>{if(m)s+=`<line x1="${X[i]}" y1="${Y[i]}" x2="${X[i]+(X[i]-70)*.12}" y2="${Y[i]-m*4}" stroke="var(--ac)" stroke-width="3" stroke-linecap="round"/>`;s+=`<text x="${X[i]}" y="98" text-anchor="middle">${m?m+' mm':'–'}</text>`});return`<figure>${s}</svg><figcaption>${t}</figcaption></figure>`}
+function map(a){const f=a.f;return`<p class="k">Sessão de ${fd(a.d,{day:'numeric',month:'long',year:'numeric'})} · ${esc(a.v)}</p><div class="eyes">${eye('Olho direito',f.R,1)}${eye('Olho esquerdo',f.L,0)}</div><p>Curvatura <b>${esc(f.cv||'–')}</b> · espessura <b>${esc(f.th||'–')}</b> · técnica <b>${esc(f.te||'–')}</b>${f.gl?` · cola <b>${esc(f.gl)}</b>`:''}</p>${f.ob?`<p>${esc(f.ob)}</p>`:''}`}
+const hasF=a=>a.f&&(a.f.cv||a.f.th||a.f.te||a.f.gl||a.f.ob||a.f.L.some(Number)||a.f.R.some(Number));
+function vCl(){if(!S.cid)return`<div class="row" style="margin:10px 0"><h2>Clientes</h2><button class="bt" data-a="newc">Novo cliente</button></div><input id="q" type="search" placeholder="Buscar por nome" aria-label="Buscar cliente" value="${esc(S.q)}"><div id="lst">${cLst()}</div>`;
+const c=cl(S.cid);if(!c){S.cid=null;return vCl()}
+const A=db.a.filter(a=>a.c===c.id).sort((a,b)=>(b.d+b.h).localeCompare(a.d+a.h)),D=A.filter(a=>a.s==='concluído'),last=A.find(a=>hasF(a)&&a.s!=='cancelado'),ret=D.find(a=>LASH.test(a.v));
+return`<button class="bt g s" data-a="clback" style="margin:10px 0">‹ Clientes</button><div class="row"><h2>${esc(c.n)}</h2><span>${wa(c.ph,'Olá, '+c.n+'!')}</span></div>
+<p class="k">${esc(c.ph||'Sem telefone')}</p>${c.ob?`<p class="card"><b>Observações e alergias:</b> ${esc(c.ob)}</p>`:''}
+<div class="g3"><div class="card"><div class="n">${D.length}</div><div class="k">visitas</div></div><div class="card"><div class="n">${brl(sum(D,'p'))}</div><div class="k">total gasto</div></div><div class="card"><div class="n">${D[0]?fd(D[0].d,{day:'numeric',month:'short'}):'–'}</div><div class="k">última visita${ret?' · retorno sugerido em '+fd(addD(ret.d,15),{day:'numeric',month:'short'}):''}</div></div></div>
+<h3 style="margin-top:14px">Mapa de cílios da última sessão</h3><div class="card">${last?map(last):'<span class="k">Ainda não há ficha de cílios. Preencha a ficha ao registrar um atendimento.</span>'}</div>
+<div class="row" style="margin-top:14px"><h3>Histórico</h3><button class="bt s" data-a="new" data-id="${c.id}">Agendar</button></div>
+${A.length?A.map(a=>`<button class="card" style="width:100%;text-align:left;cursor:pointer" data-a="edit" data-id="${a.id}"><div class="row"><b>${esc(fd(a.d,{day:'numeric',month:'short',year:'numeric'}))} · ${esc(a.v)}</b><span class="chip">${esc(a.s)}</span></div><span class="k">${brl(a.p)}${hasF(a)&&a.f.te?' · '+esc(a.f.te)+' '+esc(a.f.cv)+' '+esc(a.f.th):''}</span></button>`).join(''):'<p class="card">Sem atendimentos ainda.</p>'}
+<div class="row" style="margin-top:12px"><button class="bt g s" data-a="editc" data-id="${c.id}">Editar cadastro</button><button class="bt d s" data-a="delc" data-id="${c.id}">Excluir cliente e histórico</button></div>`}
+function vFi(){const m=S.m,inM=s=>s.slice(0,7)===m,rec=db.a.filter(a=>a.s==='concluído'&&inM(a.d)),ex=db.e.filter(e=>inM(e.d)).sort((a,b)=>b.d.localeCompare(a.d)),
+Rv=sum(rec,'p'),Dp=sum(ex,'v'),pv=sum(db.a.filter(a=>a.s==='agendado'&&inM(a.d)),'p'),ms=[...Array(6)].map((_,i)=>{const d=new Date(+m.slice(0,4),+m.slice(5)-1-5+i,1);return ymd(d).slice(0,7)}),
+tot=ms.map(k=>[sum(db.a.filter(a=>a.s==='concluído'&&a.d.startsWith(k)),'p'),sum(db.e.filter(e=>e.d.startsWith(k)),'v')]),mx=Math.max(1,...tot.flat()),
+cats=CT.map(c=>[c,sum(ex.filter(e=>e.k===c),'v')]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),
+sv={};rec.forEach(a=>sv[a.v]=(sv[a.v]||0)+(+a.p||0));const top=Object.entries(sv).sort((a,b)=>b[1]-a[1]).slice(0,5),lu=Rv-Dp;
+return`<div class="row" style="margin:10px 0"><button class="bt g s" data-a="mstep" data-id="-1" aria-label="Mês anterior">‹</button><h2>${esc(fd(m+'-01',{month:'long',year:'numeric'}))}</h2><button class="bt g s" data-a="mstep" data-id="1" aria-label="Próximo mês">›</button></div>
+<div class="g2"><div class="card"><div class="k">Receita (concluídos)</div><div class="n ok">${brl(Rv)}</div></div><div class="card"><div class="k">Despesas</div><div class="n bad">${brl(Dp)}</div></div><div class="card"><div class="k">Lucro</div><div class="n ${lu<0?'bad':''}">${brl(lu)}</div></div><div class="card"><div class="k">Ticket médio · previsto</div><div class="n">${brl(rec.length?Rv/rec.length:0)}</div><div class="k">a receber ${brl(pv)}</div></div></div>
+<h3 style="margin-top:14px">Receita e despesas, 6 meses</h3><div class="card"><svg viewBox="0 0 320 130" role="img" aria-label="Gráfico de receita e despesas dos últimos 6 meses">${tot.map((t,i)=>`<rect class="b1" x="${i*53+6}" y="${105-t[0]/mx*95}" width="20" height="${t[0]/mx*95}"/><rect class="b2" x="${i*53+27}" y="${105-t[1]/mx*95}" width="20" height="${t[1]/mx*95}"/><text x="${i*53+27}" y="120" text-anchor="middle">${esc(fd(ms[i]+'-01',{month:'short'}))}</text>`).join('')}</svg><span class="k">Roxo: receita · cinza: despesas</span></div>
+<div class="row"><h3>Despesas por categoria</h3><button class="bt s" data-a="newx">Nova despesa</button></div><div class="card">${cats.length?cats.map(c=>`<div class="row"><span>${esc(c[0])}</span><b>${brl(c[1])} · ${Math.round(c[1]/Dp*100)}%</b></div><div class="bar" style="width:${c[1]/cats[0][1]*100}%"></div>`).join('<br>'):'<span class="k">Nenhuma despesa neste mês.</span>'}</div>
+<h3>Serviços que mais rendem</h3><div class="card">${top.length?top.map(t=>`<div class="row"><span>${esc(t[0])}</span><b>${brl(t[1])}</b></div>`).join(''):'<span class="k">Conclua atendimentos para ver a análise.</span>'}</div>
+<h3>Lançamentos</h3>${ex.map(e=>`<div class="card row"><span><b>${esc(e.t||e.k)}</b><br><span class="k">${esc(fd(e.d,{day:'numeric',month:'short'}))} · ${esc(e.k)}</span></span><span><b>${brl(e.v)}</b> <button class="bt d s" data-a="dx" data-id="${e.id}">Excluir</button></span></div>`).join('')||'<p class="k">Sem lançamentos.</p>'}<h3 style="margin-top:14px">Backup</h3><div class="row"><button class="bt g s" data-a="bk">Exportar dados</button><button class="bt g s" data-a="csv">Exportar financeiro (CSV)</button><button class="bt g s" data-a="imp">Importar backup (substitui tudo)</button><input type="file" id="imp" accept="application/json" hidden></div>`}
+function opt(l,v){return l.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}
+function openAp(id,cid){const a=db.a.find(x=>x.id===id)||{c:cid||'',d:S.d,h:'09:00',du:60,v:SV[0][0],p:SV[0][2],s:'agendado',pg:'Pix'},f=a.f||{L:[],R:[]},N=!id;
+$('#dlg').innerHTML=`<form id="fm" data-k="ap" data-id="${id||''}"><h2>${N?'Novo atendimento':'Editar atendimento'}</h2>
+<label for="c">Cliente</label><select id="c" name="c"><option value="">Selecione…</option>${db.c.map(c=>`<option value="${c.id}"${c.id===a.c?' selected':''}>${esc(c.n)}</option>`).join('')}<option value="+">+ Novo cliente</option></select>
+<div id="nc" hidden class="g2"><div><label for="nn">Nome</label><input id="nn" name="nn"></div><div><label for="np">Telefone</label><input id="np" name="np" inputmode="tel"></div></div>
+<div class="g2"><div><label for="d">Data</label><input id="d" name="d" type="date" required value="${a.d}"></div><div><label for="h">Hora</label><input id="h" name="h" type="time" required value="${a.h}"></div></div>
+<label for="v">Serviço</label><select id="v" name="v">${opt(SV.map(s=>s[0]),a.v)}</select>
+<div class="g3"><div><label for="du">Duração (min)</label><input id="du" name="du" type="number" min="10" step="5" required value="${a.du}"></div><div><label for="p">Valor (R$)</label><input id="p" name="p" type="number" min="0" step="0.01" required value="${a.p}"></div><div><label for="pg">Pagamento</label><select id="pg" name="pg">${opt(PG,a.pg)}</select></div></div>
+<label for="s">Situação</label><select id="s" name="s">${opt(ST,a.s)}</select>
+<details id="fx"${hasF(a)||LASH.test(a.v)?' open':''}><summary>Ficha de cílios e sobrancelhas</summary>
+<div class="g3"><div><label for="cv">Curvatura</label><select id="cv" name="cv"><option value=""></option>${opt(['J','B','C','CC','D','DD','L'],f.cv)}</select></div><div><label for="th">Espessura (mm)</label><select id="th" name="th"><option value=""></option>${opt(['0.03','0.05','0.07','0.10','0.12','0.15','0.18'],f.th)}</select></div><div><label for="te">Técnica</label><select id="te" name="te"><option value=""></option>${opt(['Clássico','Híbrido','Volume brasileiro','Volume russo','Mega volume','Fio a fio','Lifting'],f.te)}</select></div></div>
+<p class="k" style="margin:10px 0 0">Comprimento em mm, do canto interno ao externo</p>
+${[['R','Olho direito'],['L','Olho esquerdo']].map(([k,t])=>`<div class="g3">${['Interno','Médio','Externo'].map((z,i)=>`<div><label for="${k}${i}">${t.slice(0,4)}. ${z.toLowerCase()}</label><input id="${k}${i}" name="${k}${i}" type="number" min="5" max="16" step="0.5" inputmode="decimal" value="${f[k][i]||''}"></div>`).join('')}</div>`).join('')}
+<label for="gl">Cola utilizada</label><input id="gl" name="gl" value="${esc(f.gl)}"><label for="ob">Observações (retenção, sensibilidade, sobrancelha)</label><textarea id="ob" name="ob" rows="3">${esc(f.ob)}</textarea></details>
+${N?`<label for="rp">Repetir semanalmente (vezes extras)</label><input id="rp" name="rp" type="number" min="0" max="12" value="0">`:''}
+<div class="err" id="er" role="alert"></div><div class="row"><button class="bt" type="submit">Salvar</button><button class="bt g" type="button" data-a="close">Cancelar</button>${N?'':'<button class="bt d" type="button" data-a="delap">Excluir</button>'}</div></form>`;$('#dlg').showModal()}
+function openCl(id){const c=cl(id)||{n:'',ph:'',ob:''};$('#dlg').innerHTML=`<form id="fm" data-k="cl" data-id="${id||''}"><h2>${id?'Editar cliente':'Novo cliente'}</h2><label for="n">Nome</label><input id="n" name="n" required value="${esc(c.n)}"><label for="ph">Telefone (com DDD)</label><input id="ph" name="ph" inputmode="tel" value="${esc(c.ph)}"><label for="ob">Observações e alergias</label><textarea id="ob" name="ob" rows="3">${esc(c.ob)}</textarea><div class="err" id="er"></div><div class="row"><button class="bt" type="submit">Salvar</button><button class="bt g" type="button" data-a="close">Cancelar</button></div></form>`;$('#dlg').showModal()}
+function openEx(){$('#dlg').innerHTML=`<form id="fm" data-k="ex"><h2>Nova despesa</h2><label for="d">Data</label><input id="d" name="d" type="date" required value="${ymd(new Date())}"><label for="k">Categoria</label><select id="k" name="k">${opt(CT)}</select><label for="t">Descrição</label><input id="t" name="t"><label for="v">Valor (R$)</label><input id="v" name="v" type="number" min="0.01" step="0.01" required><div class="err" id="er"></div><div class="row"><button class="bt" type="submit">Salvar</button><button class="bt g" type="button" data-a="close">Cancelar</button></div></form>`;$('#dlg').showModal()}
+document.addEventListener('submit',e=>{e.preventDefault();const fm=e.target,k=fm.dataset.k,id=fm.dataset.id,F=Object.fromEntries(new FormData(fm)),er=m=>$('#er').textContent=m;
+if(k==='cl'){const o=db.c.find(c=>c.id===id);if(o)Object.assign(o,{n:F.n.trim(),ph:F.ph.trim(),ob:F.ob.trim()});else db.c.push({id:uid(),n:F.n.trim(),ph:F.ph.trim(),ob:F.ob.trim()})}
+else if(k==='ex'){db.e.push({id:uid(),d:F.d,k:F.k,t:F.t.trim(),v:+F.v})}
+else{let c=F.c;if(c==='+'){if(!F.nn.trim())return er('Informe o nome da nova cliente.');c=uid();db.c.push({id:c,n:F.nn.trim(),ph:(F.np||'').trim(),ob:''})}if(!c)return er('Selecione uma cliente.');
+const du=+F.du,st=mi(F.h),O=db.a.find(a=>a.id===id),f={cv:F.cv,th:F.th,te:F.te,gl:F.gl.trim(),ob:F.ob.trim(),R:[0,1,2].map(i=>+F['R'+i]||0),L:[0,1,2].map(i=>+F['L'+i]||0)},
+bad=d=>F.s!=='cancelado'&&db.a.find(a=>a.id!==id&&a.d===d&&a.s!=='cancelado'&&mi(a.h)<st+du&&st<mi(a.h)+(+a.du||0));
+const n=O?0:Math.max(0,Math.min(12,+F.rp||0));for(let i=0;i<=n;i++){const x=bad(addD(F.d,7*i));if(x)return er(`Conflito em ${fd(addD(F.d,7*i),{day:'numeric',month:'short'})}: ${nm(x.c)} já tem horário às ${x.h}.`)}
+const B={c,d:F.d,h:F.h,du,v:F.v,p:+F.p,s:F.s,pg:F.pg};if(O)Object.assign(O,B,{f});else for(let i=0;i<=n;i++)db.a.push({id:uid(),...B,d:addD(F.d,7*i),s:i?'agendado':F.s,f:i?undefined:f});S.d=F.d}
+save();$('#dlg').close();R();toast('Salvo')});
+document.addEventListener('change',e=>{if(e.target.id==='c')$('#nc').hidden=e.target.value!=='+';if(e.target.id==='v'&&$('#fm')?.dataset.k==='ap'){const s=SV.find(x=>x[0]===e.target.value);if(s){$('#du').value=s[1];$('#p').value=s[2]}if(LASH.test(e.target.value))$('#fx').open=true}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;$('#lst').innerHTML=cLst()}});
+const arm=b=>{if(b.dataset.arm)return true;b.dataset.arm=1;b.dataset.t=b.textContent;b.textContent='Confirmar exclusão';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent=b.dataset.t}},3500);return false};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+if(a==='tab'){S.t=id;S.cid=null;R()}else if(a==='step'){S.d=addD(S.d,+id);R()}else if(a==='day'){S.d=id;R()}else if(a==='today'){S.d=ymd(new Date());R()}
+else if(a==='new')openAp(null,id);else if(a==='edit'){S.ed=id;openAp(id)}else if(a==='close')$('#dlg').close();
+else if(a==='done'){const x=db.a.find(y=>y.id===id);x.s='concluído';save();R();toast('Atendimento concluído')}
+else if(a==='cl'){S.cid=id;R()}else if(a==='clback'){S.cid=null;R()}else if(a==='newc')openCl();else if(a==='editc')openCl(id);
+else if(a==='delc'){if(arm(b)){db.c=db.c.filter(c=>c.id!==id);db.a=db.a.filter(x=>x.c!==id);S.cid=null;save();R();toast('Cliente excluída')}}
+else if(a==='delap'){if(arm(b)){db.a=db.a.filter(x=>x.id!==S.ed);save();$('#dlg').close();R()}}
+else if(a==='mstep'){const d=new Date(+S.m.slice(0,4),+S.m.slice(5)-1+ +id,1);S.m=ymd(d).slice(0,7);R()}else if(a==='newx')openEx();
+else if(a==='dx'){if(arm(b)){db.e=db.e.filter(x=>x.id!==id);save();R()}}
+else if(a==='demo'){const t=ymd(new Date()),c1=uid(),c2=uid(),M=(d,h,du,v,p,c,s,f)=>db.a.push({id:uid(),c,d,h,du,v,p,s,pg:'Pix',f});
+db.c.push({id:c1,n:'Marina Souza',ph:'13999990001',ob:'Sensibilidade a cola com cianoacrilato forte.'},{id:c2,n:'Camila Rocha',ph:'13999990002',ob:''});
+M(addD(t,-30),'10:00',150,'Lash volume russo',240,c1,'concluído',{cv:'D',th:'0.07',te:'Volume russo',gl:'Cola sensível',R:[8,10,11],L:[8,10,11],ob:'Retenção boa, sem irritação.'});
+M(addD(t,-15),'10:00',90,'Manutenção de cílios',120,c1,'concluído',{cv:'D',th:'0.07',te:'Volume russo',gl:'Cola sensível',R:[8,10,12],L:[8,10,12],ob:'Reforçar cantos externos.'});
+M(addD(t,-8),'14:00',60,'Design com henna',90,c2,'concluído');M(t,'09:00',120,'Lash clássico',180,c2,'agendado');M(t,'14:00',60,'Design de sobrancelha',70,c1,'agendado');
+db.e.push({id:uid(),d:addD(t,-20),k:CT[0],t:'Cílios e cola',v:320},{id:uid(),d:addD(t,-12),k:CT[1],t:'Aluguel da sala',v:450},{id:uid(),d:addD(t,-5),k:CT[2],t:'Anúncios',v:80});save();R()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dlg').open)$('#dlg').close()});
+async function dl(n,t,m){let D=null;try{D=window.claude&&await window.claude.use('downloads')}catch(e){}if(!D){const u=URL.createObjectURL(new Blob([t],{type:m})),l=document.createElement('a');l.href=u;l.download=n;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);return toast('Arquivo gerado')}
+try{await D.save({filename:n,data:t})}catch(e){try{await D.save({filename:n,data:new Blob([t],{type:m})})}catch(x){return toast('Download cancelado')}}toast('Arquivo gerado')}
+const cv=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a==='bk')dl('olhar-backup-'+ymd(new Date())+'.json',JSON.stringify({c:db.c,a:db.a,e:db.e}),'application/json');
+else if(a==='csv'){const r=[['tipo','data','categoria','descricao','valor']];db.a.filter(x=>x.s==='concluído').forEach(x=>r.push(['receita',x.d,x.v,nm(x.c),x.p]));db.e.forEach(x=>r.push(['despesa',x.d,x.k,x.t,x.v]));dl('olhar-financeiro-'+ymd(new Date())+'.csv','\ufeff'+r.map(l=>l.map(cv).join(',')).join('\n'),'text/csv')}
+else if(a==='imp'){const i=$('#imp');if(i)i.click()}});
+document.addEventListener('change',e=>{if(e.target.id!=='imp')return;const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t),A=Array.isArray;
+if(!A(x.c)||!A(x.a)||!A(x.e)||!x.c.every(c=>c&&typeof c.id==='string'&&typeof c.n==='string')||!x.a.every(a=>a&&typeof a.d==='string'&&typeof a.h==='string')||!x.e.every(a=>a&&typeof a.d==='string'))throw 0;
+db={c:x.c,a:x.a,e:x.e};S.cid=null;save();R();toast('Backup importado')}catch(err){toast('Arquivo de backup inválido')}})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+(async()=>{try{if(!window.claude)return;const to=new Promise((_,j)=>setTimeout(j,10000));const[d,u]=await Promise.race([Promise.all([window.claude.use('db'),window.claude.use('user')]),to]);if(!d||!u)return;
+const id=await u.id();CL=d.doc('data/users/'+id+'/olhar');await pull()}catch(e){}})();
+R();
+</script></body></html>
